@@ -1,10 +1,23 @@
-# projeto-1
+# PetAmigo – Landing page de petshop
 
-Aplicação web construída com [Next.js](https://nextjs.org) (App Router). O projeto está em estágio inicial: ainda contém a página padrão do `create-next-app` e nenhuma funcionalidade de negócio.
+Landing page institucional de um petshop (banho e tosa, veterinário, hotelzinho e loja), construída com [Next.js](https://nextjs.org) (App Router). É um site de página única, em português (pt-BR), com seções de apresentação, serviços, sobre e contato com chamada para WhatsApp.
+
+> Estado atual: site estático e sem backend. Banco de dados, autenticação e formulários ainda não foram implementados.
+
+## Seções da página
+
+| Seção | Componente | Descrição |
+|-------|------------|-----------|
+| Cabeçalho | `components/petshop/header.tsx` | Navegação por âncoras (Serviços, Sobre, Contato) |
+| Hero | `components/petshop/hero.tsx` | Chamada principal |
+| Serviços | `components/petshop/services.tsx` | Banho e tosa, Veterinário, Hotelzinho e Loja |
+| Sobre | `components/petshop/about.tsx` | Apresentação do petshop |
+| Contato | `components/petshop/contact.tsx` | Endereço, horário, telefone e botão de WhatsApp |
+| Rodapé | `components/petshop/footer.tsx` | Rodapé do site |
+
+A página é composta em `app/page.tsx`. Todos os componentes são Server Components.
 
 ## Tech Stack
-
-**Instalado atualmente**
 
 | Tecnologia | Versão |
 |------------|--------|
@@ -15,11 +28,11 @@ Aplicação web construída com [Next.js](https://nextjs.org) (App Router). O pr
 | ESLint + `eslint-config-next` | ^9 / 16.4.5 |
 | Fonte | Geist Sans e Geist Mono (`next/font/google`) |
 
-**Planejado (definido em `CLAUDE.md`, ainda não instalado)**: shadcn/ui, React Hook Form, Zod, Supabase e Stripe.
+**Planejado (definido em `CLAUDE.md`, ainda não instalado):** shadcn/ui, React Hook Form, Zod, Supabase e Stripe.
 
 ## Pré-requisitos
 
-- Node.js compatível com Next.js 16 (a versão mínima exata está em `node_modules/next/package.json`, campo `engines`)
+- Node.js compatível com Next.js 16 (veja `engines` em `node_modules/next/package.json`)
 - npm
 
 ## Primeiros passos
@@ -29,7 +42,7 @@ npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A página é editada em `app/page.tsx` e atualiza automaticamente.
+Abra [http://localhost:3000](http://localhost:3000). As alterações são refletidas automaticamente.
 
 ## Scripts
 
@@ -47,31 +60,36 @@ Ainda não há script de testes.
 
 ```
 app/
-├── layout.tsx     # Layout raiz (fontes Geist, metadata)
-├── page.tsx       # Página inicial (template padrão)
-├── globals.css    # Tailwind + tokens de tema (claro/escuro)
+├── layout.tsx        # Layout raiz (fontes Geist, metadata, lang="pt-BR")
+├── page.tsx          # Composição da landing page
+├── globals.css       # Tailwind + tokens de tema (claro/escuro)
 └── favicon.ico
-public/            # Assets estáticos (SVGs do template)
-next.config.ts     # cacheComponents, partialPrefetching, regra Turbopack p/ Tailwind
-eslint.config.mjs  # Configuração do ESLint
-AGENTS.md          # Aviso para agentes: consultar node_modules/next/dist/docs/
-CLAUDE.md          # Convenções do projeto
+components/
+└── petshop/          # Seções da página (header, hero, services, about, contact, footer)
+public/               # Assets estáticos
+next.config.ts        # cacheComponents, partialPrefetching, regra Turbopack p/ Tailwind
+eslint.config.mjs     # Configuração do ESLint
+AGENTS.md             # Aviso para agentes: consultar node_modules/next/dist/docs/
+CLAUDE.md             # Convenções do projeto
 ```
 
-### Configuração do Next.js
+## Tema
 
-`next.config.ts` habilita `cacheComponents` e `partialPrefetching`, além de uma regra do Turbopack que processa arquivos `.css` com `@tailwindcss/turbopack`.
+`app/globals.css` define as cores da marca (`brand`, `brand-dark`, `brand-soft`) e `background`/`foreground`, com variação automática para modo escuro via `prefers-color-scheme`. Elas ficam disponíveis como classes Tailwind (`bg-brand`, `text-foreground` etc.) por meio de `@theme inline`.
 
-### Tema
+## Personalização
 
-`app/globals.css` define as variáveis `--background` e `--foreground`, com variação automática para modo escuro via `prefers-color-scheme`, e as expõe ao Tailwind em `@theme inline`.
+- **Contato:** endereço, horário, telefone e número do WhatsApp (`whatsappUrl`) estão em `components/petshop/contact.tsx`. Os valores atuais são fictícios e devem ser substituídos.
+- **Serviços:** edite o array `services` em `components/petshop/services.tsx`.
+- **SEO:** `title` e `description` ficam em `app/layout.tsx`.
+- **Assets:** `public/` ainda contém os SVGs do template do `create-next-app`, que podem ser removidos.
 
 ## Convenções
 
 Resumo; os detalhes estão em [`CLAUDE.md`](./CLAUDE.md).
 
 - Server Components por padrão; `'use client'` apenas com hooks, eventos ou APIs do browser.
-- Mutações via Server Actions em `actions/`; nunca acessar o banco direto em Client Components.
+- Mutações via Server Actions; nunca acessar o banco direto em Client Components.
 - Sem `any` explícito (use `unknown` + type guard); apenas ES modules.
 - Somente Tailwind para estilos; novos design tokens antes do uso.
 - Arquivos em kebab-case, componentes em PascalCase.
@@ -81,14 +99,13 @@ Resumo; os detalhes estão em [`CLAUDE.md`](./CLAUDE.md).
 
 ## Próximos passos sugeridos
 
-- Substituir a página padrão em `app/page.tsx` e atualizar `title`/`description` em `app/layout.tsx` (ainda "Create Next App").
-- Ajustar `lang="en"` em `app/layout.tsx` se o conteúdo for em português.
+- Trocar os dados de contato fictícios pelos reais.
+- Adicionar formulário de agendamento (React Hook Form + Zod + Server Action).
+- Integrar Supabase (autenticação e dados) e, se houver venda online, Stripe.
 - Criar `.env.example` ao introduzir variáveis de ambiente.
-- Instalar as dependências planejadas (shadcn/ui, React Hook Form, Zod, Supabase) conforme necessário.
 - Adicionar um framework de testes e o script `test`.
 
 ## Saiba mais
 
 - [Documentação do Next.js](https://nextjs.org/docs)
-- [Learn Next.js](https://nextjs.org/learn)
 - [Tailwind CSS](https://tailwindcss.com/docs)
